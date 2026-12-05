@@ -2,24 +2,54 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Chuyển đổi số La Mã</title>
     <link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Chuyển đổi số La Mã</h1>
+    <a href="/" class="home-btn" title="Home">
+        <span aria-hidden="true">🏠</span>
+        <span data-i18n="button_home">Về trang chủ</span>
+    </a>
 
-        <label for="arabicNumber">Số tự nhiên (Ả Rập):</label>
-        <input type="number" id="arabicNumber" placeholder="Nhập số Ả Rập" oninput="convertToRoman()">
-
-        <label for="romanNumber">Số La Mã:</label>
-        <input type="text" id="romanNumber" placeholder="Nhập số La Mã" oninput="convertToArabic()">
-
-        <button onclick="clearFields()">Xóa</button>
+    <div class="lang-selector">
+        <label for="langSelect" data-i18n="lang_label">Ngôn ngữ</label>
+        <select id="langSelect">
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+        </select>
     </div>
+
+    <main class="container">
+        <h1 data-i18n="heading">Chuyển đổi số La Mã</h1>
+
+        <div class="convert-pair">
+            <div class="field" id="fieldArabic">
+                <label for="arabicNumber" data-i18n="label_arabic">Số tự nhiên (Ả Rập):</label>
+                <input type="number" id="arabicNumber" min="1" inputmode="numeric"
+                       data-i18n-placeholder="placeholder_arabic"
+                       placeholder="Nhập số Ả Rập" autocomplete="off">
+                <div class="field-error"></div>
+            </div>
+
+            <div class="swap-icon" aria-hidden="true">🔄</div>
+
+            <div class="field" id="fieldRoman">
+                <label for="romanNumber" data-i18n="label_roman">Số La Mã:</label>
+                <input type="text" id="romanNumber" maxlength="30"
+                       data-i18n-placeholder="placeholder_roman"
+                       placeholder="Nhập số La Mã"
+                       autocomplete="off" spellcheck="false">
+                <div class="field-error"></div>
+            </div>
+        </div>
+
+        <button id="clearButton" class="btn btn-secondary"
+                data-i18n="button_clear">Xóa</button>
+    </main>
 
     <script src="script.js"></script>
 </body>
